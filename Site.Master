@@ -1,0 +1,36 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="EventManagementSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <title>Event Management System</title>
+    <link href="styles.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="navbar">
+            <a href="Default.aspx">🏠 Home</a>
+            <a href="ViewEvents.aspx">📅 View Events</a>
+            <a href="Register.aspx">📝 Register</a>
+            <a href="ContactUs.aspx">📞 Contact Us</a>
+            <% if (Session["Admin"] != null)
+                { %>
+            <a href="CreateEvent.aspx">➕ Create Event</a>
+             <a href="ViewRegistrations.aspx">📅 View Registrations</a>
+            <a href="Feedback.aspx"> <i class="fas fa-comment-dots"></i> User Feedbacks</a>
+            <% } %>
+            <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" Visible="false">
+                <i class="fas fa-sign-out-alt"></i> Logout</asp:LinkButton>
+        </div>
+        <div class="content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+        <footer>
+            <p>&copy; 2025 Event Management System</p>
+        </footer>
+    </form>
+</body>
+</html>
